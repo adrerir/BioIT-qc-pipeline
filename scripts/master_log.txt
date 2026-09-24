@@ -1,0 +1,9 @@
+=== GENOMIC PIPELINE AUDIT LOG ===
+LOG ENTRY [15:40]: Patient_001 fastq raw data verified.
+LOG ENTRY [15:40]: Python script filter completed succesfuly.
+Running pipeline probe...
+/home/adri/bio_it_vault/project_alpha/scripts
+Running pipeline probe...
+/home/adri/bio_it_vault/project_alpha/scripts
+Running pipeline probe...
+/home/adri/bio_it_vault/project_alpha/scripts
