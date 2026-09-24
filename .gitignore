@@ -1,0 +1,19 @@
+
+# DATA OPS EXCLUSION POLICY: GENOMICS & HPC PRODCUTION PROTECTIONS
+
+# Never commit raw or processed high-thoughput genomics files  
+*.fastq
+*.fq
+*.vcf
+*.bam
+*.sam
+*.fasta
+*.fa
+
+# Block run logs and environment error dumps from polluting the repository
+*.log
+*.err
+*.tmp
+
+# Exclude local scratch buffers
+/tmp/
