@@ -17,3 +17,4 @@
 
 # Exclude local scratch buffers
 /tmp/
+envs/
