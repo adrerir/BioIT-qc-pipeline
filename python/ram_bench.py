@@ -33,6 +33,5 @@ def monitor_list_bloat():
 
 if __name__ == "__main__":
    monitor_list_bloat()
-EOF
 
 
