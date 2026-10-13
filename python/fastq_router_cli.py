@@ -2,7 +2,7 @@ import sys
 import time
 from Bio import SeqIO
 
-def run_production_router(input_fastq, clean_output, fallback_output):
+def run_production_router(input_fastq, clean_output, fallback_output, silent=False):
     print("=== LAUNCHING CONSOLIDATED MULTI-TIER DATA ROUTER ===")
     start_time = time.time()
 
@@ -43,6 +43,7 @@ def run_production_router(input_fastq, clean_output, fallback_output):
                     fallback_count += 1
                     status = "FAIL (Fallback)"
 
+            if not silent:
                 print(f"{record.id}\t{seq_len}\t{avg_q:.2f}\t{status}")
 
         end_time = time.time()
@@ -80,9 +81,13 @@ if __name__ == "__main__":
         print("Syntax: python3 fastq_router_cli.py <input_fastq> <clean_output> <fallback_output>")
         sys.exit(1)
 
+    # Check if the user appended the --silent flag onto the end of the prompt vector
+    silent_mode = "--silent" in sys.argv
     # Map the Linux command line arguments straight to variable targets
     run_production_router(
         input_fastq=sys.argv[1],
         clean_output=sys.argv[2],
-        fallback_output=sys.argv[3]
+        fallback_output=sys.argv[3],
+        silent=silent_mode
     )
+
