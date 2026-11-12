@@ -19,3 +19,7 @@
 /tmp/
 envs/
 /data
+
+# Exclude generated pipeline outputs and plots
+results/
+Rplots.pdf
