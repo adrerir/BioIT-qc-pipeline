@@ -17,7 +17,7 @@ def main():
         print(f"CRITICAL ERROR: Input file [{args.input}] does not exist.")
         sys.exit(1)
 
-    r_engine = "R/capstone_analytics.R"
+    r_engine = "R/clinical_qc_engine.R"
     if not os.path.exists(r_engine):
         print(f"CRITICAL ERROR: R engine [{r_engine}] missing.")
         sys.exit(1)
