@@ -1,0 +1,10 @@
+.git/
+.gitignore
+envs/
+data/
+results/
+archive/
+__pycache__/
+*.pyc
+*.log
+
