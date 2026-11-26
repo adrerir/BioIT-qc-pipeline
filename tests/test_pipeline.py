@@ -33,7 +33,7 @@ def test_pipeline_valid_execution(temp_cohort_tsv, tmp_path):
     assert os.path.exists(out_png)
 
 def test_pipeline_quality_gate_abort(temp_cohort_tsv, tmp_path):
-    """Test 3: Pipeline aborts cleanly when missingness (20%) exceeds strict threshold (10%)"""
+    """Test 2: Pipeline aborts cleanly when missingness (20%) exceeds strict threshold (10%)"""
     out_png = tmp_path / "aborted_qc.png"
     cmd = [
         "python3", "src/pipeline_cli.py",
@@ -48,9 +48,22 @@ def test_pipeline_quality_gate_abort(temp_cohort_tsv, tmp_path):
     assert not os.path.exists(out_png)
 
 def test_pipeline_missing_input_file():
-    """Test 3: Pipeline fials  gracefully if th einput file does not exist."""
+    """Test 3: Pipeline fails  gracefully if the input file does not exist."""
     cmd = ["python3", "src/pipeline_cli.py", "--input", "data/non_existant.tsv"]
     result = subprocess.run(cmd, capture_output=True, text=True)
 
     assert result.returncode == 1
     assert "CRITICAL ERROR" in result.stdout 
+
+def test_pipeline_custom_output_path(temp_cohort_tsv, tmp_path):
+    custom_png = tmp_path / "custom_report.png"
+    cmd = [
+        "python3", "src/pipeline_cli.py",
+        "--input", temp_cohort_tsv,
+        "--max-missing", "25.0",
+        "--output-plot", str(custom_png)
+    ]
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    assert result.returncode == 0
+    assert os.path.exists(custom_png) 
+    assert os.path.getsize(custom_png)

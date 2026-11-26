@@ -1,0 +1,14 @@
+ services:
+>   qc-pipeline:
+>     build:
+>       context: .
+>       dockerfile: Dockerfile
+>     image: bioit-qc-pipeline:v1
+>     user: "${UID:-1000}:${GID:-1000}"
+>     volumes:
+>       - ./data:/app/data:ro
+>       - ./results:/app/results
+>     deploy:
+>       resources:
+>         limits:           memory: 2G
+EOF

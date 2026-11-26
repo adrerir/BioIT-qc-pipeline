@@ -27,3 +27,28 @@ test_that("Missing Phred scores are dropped accurately without altering valid ro
   expect_equal(nrow(cleaned_df), 2)
   expect_false(any(is.na(cleaned_df$phred_score)))
 })
+
+
+test_that("Cohort mean aggregation logic", {
+  mock_df <- tibble(
+    phenotype   = c("Resistant", "Resistant", "Sensitive"),
+    phred_score = c(30.0, 40.0, 25.0)
+  )
+  
+  governed_df <- mock_df %>%
+    mutate(
+      phenotype = fct_infreq(phenotype)
+    )
+
+  summary_df <- governed_df %>%
+    group_by(phenotype) %>%
+    summarise(
+      total_reads = n(),
+      mean_phred  = round(mean(phred_score, na.rm = TRUE), 3),
+      .groups     = "drop"
+    ) %>%
+    arrange(phenotype)
+
+    expect_equal(summary_df$mean_phred[summary_df$phenotype == "Resistant"], 35.0)
+    expect_equal(summary_df$mean_phred[summary_df$phenotype == "Sensitive"], 25.0)
+})
