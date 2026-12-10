@@ -23,3 +23,7 @@ envs/
 # Exclude generated pipeline outputs and plots
 results/
 Rplots.pdf
+# Exclude Nextflow execution cache and work directories
+work/
+.nextflow/
+.nextflow.log*
