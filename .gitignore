@@ -23,6 +23,12 @@ envs/
 # Exclude generated pipeline outputs and plots
 results/
 Rplots.pdf
+
+# Exclude test file environemt logs
+__pycache__/
+.pytest_cache/
+.env
+
 # Exclude Nextflow execution cache and work directories
 work/
 .nextflow/
