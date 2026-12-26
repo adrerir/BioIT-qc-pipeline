@@ -28,27 +28,28 @@ process RUN_CLINICAL_QC {
 
 // 3. Process 2: Downstream Audit Rececipt Logger
 process LOG_COMPLETION {
+    tag "${summary_txt.baseName}"   
     publishDir "${params.outdir}", mode: 'copy'
 
     input:
     path summary_txt
 
     output:
-    path "pipeline_audit_receipt.txt"
+    path "${summary_txt.baseName}_audit.txt"
 
     script:
     """
-    echo "=== NEXTFLOW AUDIT RECEIPT ===" > pipeline_audit_receipt.txt
-    echo "Timestamp: \$(date)" >> pipeline_audit_receipt.txt
-    echo "Validated Summary File: ${summary_txt}" >> pipeline_audit_receipt.txt
-    grep "Ingested" ${summary_txt} >> piepline_audit_receipt.txt
+    echo "=== NEXTFLOW AUDIT RECEIPT ===" > ${summary_txt.baseName}_audit.txt
+    echo "Timestamp: \$(date)" >> ${summary_txt.baseName}_audit.txt
+    echo "Validated Summary File: ${summary_txt}" >> ${summary_txt.baseName}_audit.txt
+    grep "Ingested" ${summary_txt} >> ${summary_txt.baseName}_audit.txt
     """
 }
 
 // 4. Workflow Block: Connects Input Channels -> Process 1 -> Process 2
 workflow {
     input_ch   = Channel.fromPath(params.input, checkIfExists: true)
-    script_ch = Channel.fromPath("${projectDir}/R/clinical_qc_engine.R", checkIfExists: true)
+    script_ch = Channel.value(file("${projectDir}/R/clinical_qc_engine.R", checkIfExists: true))
 
     RUN_CLINICAL_QC(input_ch, params.max_missing, script_ch)
     LOG_COMPLETION(RUN_CLINICAL_QC.out.qc_log)
